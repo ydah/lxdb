@@ -12,7 +12,7 @@ jobs:
     env:
       LXDB_REQUIRE_LLDB_BINDINGS: "1"
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.1
       - name: Install LLDB development files
         run: |
           brew install lldb
