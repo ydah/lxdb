@@ -15,9 +15,9 @@ jobs:
       - uses: actions/checkout@v6.0.2
       - name: Install LLDB development files
         run: |
-          brew install llvm
-          echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
-          echo "LLDB_DIR=$(brew --prefix llvm)" >> "$GITHUB_ENV"
+          brew install lldb
+          echo "$(brew --prefix lldb)/bin" >> "$GITHUB_PATH"
+          echo "LLDB_DIR=$(brew --prefix lldb)" >> "$GITHUB_ENV"
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.4"
