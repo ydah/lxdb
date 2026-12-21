@@ -49,15 +49,9 @@ module Lxdb
                 "Use 'platform info' command for debugging guide."
         end
 
-        error = LLDB::SBError.new
-        process = @current_target.attach_to_process_with_id(@lldb_debugger.listener, pid, error)
-
-        unless error.success?
-          error_details = parse_attach_error(error, pid)
-          raise DebuggerError, error_details
-        end
-
-        process
+        @current_target.attach(pid: pid)
+      rescue LLDB::LLDBError => e
+        raise DebuggerError, parse_attach_error(e, pid)
       end
 
       def launch(args: [], env: nil, stdin: nil, stdout: nil, stderr: nil, working_dir: nil)
@@ -68,16 +62,9 @@ module Lxdb
           Lxdb.logger&.debug("Custom stdio streams are currently ignored by LLDB launch")
         end
 
-        launch_info = LLDB::LaunchInfo.new
-        launch_info.arguments = args unless args.empty?
-        launch_info.environment_variables = env if env
-        launch_info.working_directory = working_dir if working_dir
-
-        error = LLDB::SBError.new
-        process = @current_target.launch(launch_info, error)
-        raise DebuggerError, "Failed to launch: #{error}" unless error.success?
-
-        process
+        @current_target.launch(args: args.empty? ? nil : args, env: env, working_dir: working_dir)
+      rescue LLDB::LLDBError => e
+        raise DebuggerError, "Failed to launch: #{e.message}"
       end
 
       def command_interpreter

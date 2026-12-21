@@ -79,18 +79,14 @@ module Lxdb
           )
         end
 
-        error = LLDB::SBError.new
-        data = @process.read_memory(address, size, error)
-
-        if error.success? && data
-          ReadResult.new(data: data, address: address, size: size)
-        else
-          ReadResult.new(
-            error: parse_memory_error(error, address, size),
-            address: address,
-            size: size
-          )
-        end
+        data = @process.read_memory(address, size)
+        ReadResult.new(data: data, address: address, size: size)
+      rescue LLDB::LLDBError => e
+        ReadResult.new(
+          error: parse_memory_error(e, address, size),
+          address: address,
+          size: size
+        )
       end
 
       # nilを返すバージョン（エラー時）
@@ -177,11 +173,9 @@ module Lxdb
       end
 
       def write(address, data)
-        error = LLDB::SBError.new
-        bytes_written = @process.write_memory(address, data, error)
-        raise DebuggerError, "Failed to write memory at 0x#{address.to_s(16)}: #{error}" unless error.success?
-
-        bytes_written
+        @process.write_memory(address, data)
+      rescue LLDB::LLDBError => e
+        raise DebuggerError, "Failed to write memory at 0x#{address.to_s(16)}: #{e.message}"
       end
 
       # 読み取り可能かどうかをチェック
@@ -203,15 +197,12 @@ module Lxdb
       def memory_region_info(address)
         return nil unless @process.respond_to?(:get_memory_region_info)
 
-        region_info = LLDB::SBMemoryRegionInfo.new
-        error = LLDB::SBError.new
-        @process.get_memory_region_info(address, region_info, error)
-
-        return nil unless error.success?
+        region_info = @process.get_memory_region_info(address)
+        return nil unless region_info
 
         {
-          base: region_info.region_base,
-          end: region_info.region_end,
+          base: region_info.base_address,
+          end: region_info.end_address,
           readable: region_info.readable?,
           writable: region_info.writable?,
           executable: region_info.executable?
