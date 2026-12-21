@@ -62,7 +62,12 @@ module Lxdb
           Lxdb.logger&.debug("Custom stdio streams are currently ignored by LLDB launch")
         end
 
-        @current_target.launch(args: args.empty? ? nil : args, env: env, working_dir: working_dir)
+        @current_target.launch(
+          args: args.empty? ? nil : args,
+          env: env,
+          working_dir: working_dir,
+          launch_flags: LLDB::LaunchFlags::STOP_AT_ENTRY
+        )
       rescue LLDB::LLDBError => e
         raise DebuggerError, "Failed to launch: #{e.message}"
       end
