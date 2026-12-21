@@ -179,17 +179,10 @@ module Lxdb
     def resolve_symbol(address)
       return nil unless target
 
-      addr = target.resolve_load_address(address)
-      return nil unless addr&.valid?
-
-      symbol = addr.symbol
-      return nil unless symbol&.valid?
-
-      {
-        name: symbol.name,
-        start: symbol.start_address.load_address,
-        end: symbol.end_address.load_address
-      }
+      # lldb 0.3 has no address-to-symbol API, so read the summary of `image lookup`.
+      summary = execute_command("image lookup -a 0x#{address.to_s(16)}").to_s[/Summary: [^`\n]*`([^\n]+)/, 1]
+      name = summary&.sub(/ at .*\z/, "")&.sub(/ \+ \d+\z/, "")
+      name ? { name: name } : nil
     end
 
     # LLDB command execution
