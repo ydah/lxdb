@@ -140,7 +140,7 @@ module Lxdb
       frame = current_frame
       return nil unless frame
 
-      registers = frame.registers
+      registers = frame.get_registers
       registers.each do |reg_set|
         reg_set.each do |reg|
           return reg.value if reg.name.downcase == name.to_s.downcase
@@ -154,7 +154,7 @@ module Lxdb
       return {} unless frame
 
       result = {}
-      frame.registers.each do |reg_set|
+      frame.get_registers.each do |reg_set|
         reg_set.each do |reg|
           result[reg.name.downcase.to_sym] = parse_register_value(reg.value)
         end
