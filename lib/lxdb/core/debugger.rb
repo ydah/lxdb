@@ -98,7 +98,7 @@ module Lxdb
           process = target.process
           process&.destroy if process&.valid?
         end
-        @lldb_debugger&.destroy
+        @lldb_debugger&.close
         LLDB.terminate
       end
 

@@ -24,7 +24,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   spec.add_dependency "curses", "~> 1.4"
-  spec.add_dependency "lldb", "~> 0.1"
+  spec.add_dependency "lldb", "~> 0.3"
   spec.add_dependency "logger"
   spec.add_dependency "reline", "~> 0.3"
 end
