@@ -73,9 +73,7 @@ module Lxdb
       end
 
       def execute_command(command)
-        result = LLDB::CommandReturnObject.new
-        command_interpreter.handle_command(command, result)
-        result
+        command_interpreter.handle_command(command)
       end
 
       def terminate
