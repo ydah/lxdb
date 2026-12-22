@@ -26,7 +26,7 @@ jobs:
           - head
 
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.1
 
       - name: Install LLDB development files (Ubuntu)
         if: runner.os == 'Linux'
@@ -56,7 +56,7 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.1
 
       - name: Install LLDB development files
         run: |
