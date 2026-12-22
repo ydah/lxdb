@@ -122,7 +122,7 @@ module Lxdb
         return output(c("No target loaded", :warning)) unless target
 
         output(c("Target:", :info))
-        output("  Path: #{target.executable&.fullpath}")
+        output("  Path: #{target.executable_path}")
         output("  Triple: #{target.triple}")
         output("  Architecture: #{session.architecture.name}")
       end

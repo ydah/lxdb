@@ -140,10 +140,10 @@ module Lxdb
       frame = current_frame
       return nil unless frame
 
-      registers = frame.registers
+      registers = frame.get_registers
       registers.each do |reg_set|
         reg_set.each do |reg|
-          return reg.value if reg.name.downcase == name.to_s.downcase
+          return parse_register_value(reg.value) if reg.name.downcase == name.to_s.downcase
         end
       end
       nil
@@ -154,7 +154,7 @@ module Lxdb
       return {} unless frame
 
       result = {}
-      frame.registers.each do |reg_set|
+      frame.get_registers.each do |reg_set|
         reg_set.each do |reg|
           result[reg.name.downcase.to_sym] = parse_register_value(reg.value)
         end
@@ -179,17 +179,10 @@ module Lxdb
     def resolve_symbol(address)
       return nil unless target
 
-      addr = target.resolve_load_address(address)
-      return nil unless addr&.valid?
-
-      symbol = addr.symbol
-      return nil unless symbol&.valid?
-
-      {
-        name: symbol.name,
-        start: symbol.start_address.load_address,
-        end: symbol.end_address.load_address
-      }
+      # lldb 0.3 has no address-to-symbol API, so read the summary of `image lookup`.
+      summary = execute_command("image lookup -a 0x#{address.to_s(16)}").to_s[/Summary: [^`\n]*`([^\n]+)/, 1]
+      name = summary&.sub(/ at .*\z/, "")&.sub(/ \+ \d+\z/, "")
+      name ? { name: name } : nil
     end
 
     # LLDB command execution

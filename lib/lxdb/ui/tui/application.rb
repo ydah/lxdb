@@ -124,7 +124,7 @@ module Lxdb
           parts = [" lxdb"]
 
           if @session.target
-            parts << "| #{File.basename(@session.target.executable&.fullpath || "???")}"
+            parts << "| #{File.basename(@session.target.executable_path || "???")}"
           end
 
           if @session.process&.valid?

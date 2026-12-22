@@ -107,7 +107,7 @@ module Lxdb
                    end
 
         # Module name
-        module_name = frame.module&.file_spec&.filename
+        module_name = frame.get_module&.file&.filename
         module_str = module_name ? c(" (#{File.basename(module_name)})", :comment) : ""
 
         "#{indent}#{frame_num} #{pc} in #{func_str}#{location}#{module_str}"
