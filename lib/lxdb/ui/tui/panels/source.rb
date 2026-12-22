@@ -43,7 +43,7 @@ module Lxdb
             return nil unless file_spec&.valid?
 
             {
-              file: file_spec.fullpath || file_spec.filename,
+              file: file_spec.path,
               line: line_entry.line,
               column: line_entry.column
             }
@@ -83,7 +83,7 @@ module Lxdb
                 file_spec = line_entry.file_spec
                 next unless file_spec&.valid?
 
-                bp_file = file_spec.fullpath || file_spec.filename
+                bp_file = file_spec.path
                 if bp_file == @current_file
                   @breakpoint_lines.add(line_entry.line)
                 end

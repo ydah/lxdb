@@ -78,7 +78,7 @@ module Lxdb
 
             begin
               result = frame.evaluate_expression(expr)
-              if result&.valid? && !result.error?
+              if result&.valid? && !result.has_error?
                 @values[expr] = {
                   value: format_value(result),
                   type: result.type_name,

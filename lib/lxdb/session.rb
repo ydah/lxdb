@@ -65,7 +65,7 @@ module Lxdb
       thread = all_threads.find { |t| t.index_id == thread_id }
       return nil unless thread
 
-      process.set_selected_thread(thread)
+      process.select_thread_by_index_id(thread.index_id)
       thread
     end
 
@@ -102,7 +102,7 @@ module Lxdb
     end
 
     def next_instruction
-      run_and_wait { current_thread&.step_over_instruction }
+      run_and_wait { current_thread&.step_instruction(step_over: true) }
     end
 
     def continue
@@ -132,7 +132,7 @@ module Lxdb
     end
 
     def delete_breakpoint(id)
-      target.breakpoint_delete(id)
+      target.delete_breakpoint(id)
     end
 
     # Register access

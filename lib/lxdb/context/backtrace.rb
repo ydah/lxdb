@@ -64,7 +64,7 @@ module Lxdb
 
       def thread_state(thread)
         reason = begin
-          thread.stop_reason_string
+          thread.stop_reason_name
         rescue StandardError
           "unknown"
         end
